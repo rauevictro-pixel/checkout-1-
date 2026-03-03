@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Finalize sua compra</title>
+  <style>
+    :root { --primary:#C79845; --text:#333333; --bg:#FFFFFF; --muted:#6B7280; --border:#E5E7EB; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); }
+    .container { width:100%; max-width:760px; margin:0 auto; padding:16px; }
+    .badge { display:inline-block; background:var(--primary); color:#fff; padding:6px 12px; border-radius:12px; font-size:12px; }
+    .card { border:1px solid var(--border); border-radius:12px; background:#f9fafb; padding:16px; margin-bottom:16px; }
+    .btn { border:none; border-radius:12px; padding:12px 16px; font-weight:600; cursor:pointer; }
+    .btn-primary { background:var(--primary); color:#fff; width:100%; }
+    .grid { display:grid; gap:12px; }
+    .reviews { border-top:1px solid var(--border); padding-top:12px; margin-top:12px; }
+    .pix-box { text-align:center; padding:16px; border:2px dashed var(--primary); border-radius:12px; background:#fff; display:none; }
+    .pix-qr { width:200px; height:200px; background:#f3f4f6; border-radius:12px; margin:0 auto 12px auto; display:flex; align-items:center; justify-content:center; color:var(--muted); }
+    .footer { text-align:center; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; }
+    .img { width:100%; height:auto; border-radius:12px; box-shadow:0 4px 6px rgba(0,0,0,0.08); }
+  </style>
+
+<!-- Scripts adicionais -->
+<!-- Facebook Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'm');
+fbq('track', 'PageView');
+<\/script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=m&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+  <div class="container">
+    <div id="header" style="text-align:center; margin-bottom:16px;">
+      <span class="badge" id="securityBadge">🔒 Ambiente Seguro</span>
+      <h1 id="pageTitle" style="margin:8px 0 4px 0;">Finalize sua compra</h1>
+      <p id="pageSubtitle" style="color:var(--muted);">Você está quase lá!</p>
+    </div>
+    <div id="banner"></div>
+    <div id="productCard" class="card">
+      <h2 id="productName" style="margin:0 0 6px 0;">Produto</h2>
+      <p id="productDesc" style="margin:0 0 12px 0; color:var(--muted);"></p>
+      <div id="productPrice" style="font-size:22px; font-weight:800; color:var(--primary);">R$ 0,00</div>
+      <div id="variations" style="margin-top:12px;"></div>
+    </div>
+    <div id="reviews" class="reviews"></div>
+    <div id="customer" class="card">
+      <h3 style="margin:0 0 10px 0;">Seus Dados</h3>
+      <div class="grid">
+        <div><label style="font-size:12px; color:var(--muted)">Nome Completo</label><input id="custName" type="text" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px;" placeholder="Digite seu nome"/></div>
+        <div><label style="font-size:12px; color:var(--muted)">E-mail</label><input id="custEmail" type="email" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px;" placeholder="seu@email.com"/></div>
+        <div><label style="font-size:12px; color:var(--muted)">WhatsApp</label><input id="custPhone" type="tel" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px;" placeholder="(11) 99999-9999"/></div>
+        <div><label style="font-size:12px; color:var(--muted)">CPF</label><input id="custCpf" type="text" style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px;" placeholder="000.000.000-00"/></div>
+      </div>
+      <button class="btn btn-primary" id="btnGoCheckout">Continuar para o Pagamento</button>
+    </div>
+    <div id="pixBox" class="pix-box">
+      <div class="pix-qr">QR Code PIX</div>
+      <p id="pixInstructions" style="color:var(--text)">Escaneie o QR Code ou copie o código PIX</p>
+      <button class="btn btn-primary" id="btnCopyPix">Copiar Código PIX</button>
+      <p id="expiration" style="font-size:12px; color:var(--muted)">Este PIX expira em 05 minutos</p>
+    </div>
+    <div id="upsell" style="padding:16px; border-top:1px solid var(--border);"></div>
+    <div class="footer">Powered by AureaPag</div>
+  </div>
+  <script>
+    window.__PRODUCT_DATA__ = {"badge":"Black Friday","title":"Kit Casal Modelo Novo Relâmpago Mcqueen","price":64.9,"originalPrice":129,"discountText":"Economize até 50%","rating":4.7,"reviewCount":38,"salesCount":223,"storeName":"MALIGU","storeLogo":null,"mainImage":"https://cdn-image.hdnet.workers.dev/35f06833f5824aa205d535231d786156/69399f79/product-cover/723/1732044100754441680_0.jpeg","additionalImages":[],"longDescription":"Descrição do produto","descriptionImages":[],"recommendations":[],"variations":[{"id":"var-group-1","title":"Tamanho","options":[{"label":"P","price":64.9,"image":""}]},{"id":"var-group-2","title":"Cor","options":[{"label":"P","price":64.9,"image":""}]},{"id":"var-group-3","title":"Tamanho","options":[{"label":"P","price":64.9,"image":""}]},{"id":"var-group-4","title":"Cor","options":[{"label":"P","price":64.9,"image":""}]}],"reviews":[],"privacyPolicyUrl":"","returnsUrl":"","shippingUrl":"","termsUrl":"","supportEmail":"","supportWhatsApp":"","supportAddress":"","companyCNPJ":"","companyName":"","sslSealUrl":"","copyrightYear":2026,"copyrightText":"TikTok Shop"};
+    function currencyBRL(v){ try{ return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v||0); }catch(e){ return 'R$ '+(parseFloat(v||0).toFixed(2)).replace('.',','); } }
+    (function(){
+      var d = window.__PRODUCT_DATA__ || {};
+      var selectedVars = {};
+      document.getElementById('productName').textContent = d.title || 'Produto';
+      document.getElementById('productDesc').textContent = d.longDescription || d.description || '';
+      document.getElementById('productPrice').textContent = currencyBRL(d.price || 0);
+      
+      // Variations
+      var vContainer = document.getElementById('variations');
+      (d.variations||[]).forEach(function(v){
+        var grp = document.createElement('div');
+        grp.style.marginBottom = '10px';
+        grp.innerHTML = '<div style="font-weight:600;font-size:14px;margin-bottom:6px">'+(v.title||'Variação')+'</div>';
+        var opts = document.createElement('div');
+        opts.style.display = 'flex';
+        opts.style.flexWrap = 'wrap';
+        opts.style.gap = '8px';
+        (v.options||[]).forEach(function(o, i){
+          if(i===0) selectedVars[v.id] = o.label;
+          var btn = document.createElement('button');
+          btn.style.cssText = 'border:1px solid var(--border);background:#fff;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12px;display:flex;align-items:center;gap:6px;';
+          if(i===0) btn.style.border = '2px solid var(--primary)';
+          btn.innerHTML = (o.image?'<img src="'+o.image+'" style="width:20px;height:20px;border-radius:50%;object-fit:cover"/>':'')+'<span>'+o.label+'</span>';
+          btn.onclick = function(){
+            selectedVars[v.id] = o.label;
+            Array.from(opts.children).forEach(function(b){ b.style.border = '1px solid var(--border)'; });
+            btn.style.border = '2px solid var(--primary)';
+          };
+          opts.appendChild(btn);
+        });
+        grp.appendChild(opts);
+        vContainer.appendChild(grp);
+      });
+
+      var b = document.getElementById('banner');
+      b.innerHTML = d.mainImage ? ('<img class="img" src="'+d.mainImage+'" alt="Banner" />') : '';
+      var rv = document.getElementById('reviews');
+      var list = Array.isArray(d.reviews) ? d.reviews.slice(0,3) : [];
+      rv.innerHTML = list.length ? '<h3 style="margin:0 0 8px 0;">Avaliações ('+list.length+')</h3>' : '';
+      list.forEach(function(r){
+        var stars = '';
+        for(var i=0;i<5;i++){ stars += '<span style="color:'+(i<r.rating?'#f59e0b':'#9ca3af')+'">★</span>'; }
+        rv.innerHTML += '<div style="border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px"><img src="'+(r.userImage||'https://voxnews.com.br/wp-content/uploads/2017/04/unnamed.png')+'" style="width:28px;height:28px;border-radius:999px;object-fit:cover"/><span style="font-weight:600">'+(r.userName||'Cliente')+'</span></div><div style="margin:6px 0">'+stars+'</div><p style="margin:0">'+(r.comment||'')+'</p></div>';
+      });
+      var ups = document.getElementById('upsell');
+      if (typeof window.__UPSELL_URL__ !== 'undefined' && window.__UPSELL_URL__) {
+        ups.innerHTML = '<div style="font-size:12px;color:#6B7280">Upsell configurado:</div><a href="'+window.__UPSELL_URL__+'" target="_blank" style="font-size:12px;color:#2563eb">'+window.__UPSELL_URL__+'</a>';
+      }
+      
+      document.getElementById('btnGoCheckout').onclick = async function(){
+        const btn = this;
+        btn.disabled = true;
+        btn.textContent = 'Gerando PIX...';
+        
+        try {
+            const amount = parseFloat(d.price||0);
+            const name = document.getElementById('custName').value;
+            const email = document.getElementById('custEmail').value;
+            const phone = document.getElementById('custPhone').value;
+            const cpf = document.getElementById('custCpf').value;
+            
+            if (!name || !cpf) {
+                alert('Por favor, preencha nome e CPF.');
+                btn.disabled = false;
+                btn.textContent = 'Continuar para o Pagamento';
+                return;
+            }
+
+            const response = await fetch('api/pix_handler.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    amount: amount,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    cpf: cpf
+                })
+            });
+            
+            const result = await response.json();
+            
+            if (result.success) {
+                document.getElementById('customer').style.display = 'none';
+                document.getElementById('pixBox').style.display = 'block';
+                
+                // Update Pix Box
+                const qrImg = document.querySelector('.pix-qr');
+                qrImg.innerHTML = `<img src="${result.pix_data.qrCode}" style="width:100%;height:100%;object-fit:contain"/>`;
+                
+                document.getElementById('btnCopyPix').onclick = function() {
+                    navigator.clipboard.writeText(result.pix_data.qrCodeText);
+                    alert('Código PIX copiado!');
+                };
+                
+                // Scroll to Pix Box
+                document.getElementById('pixBox').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                alert('Erro ao gerar PIX: ' + (result.error || 'Erro desconhecido'));
+            }
+        } catch (e) {
+            alert('Erro na comunicação: ' + e.message);
+        } finally {
+            if (document.getElementById('customer').style.display !== 'none') {
+                btn.disabled = false;
+                btn.textContent = 'Continuar para o Pagamento';
+            }
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
